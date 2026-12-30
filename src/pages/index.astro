@@ -1,163 +1,86 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import Marquee from '../components/Marquee.astro';
-import WorkTile from '../components/WorkTile.astro';
-import Stats from '../components/Stats.astro';
-import Manifesto from '../components/Manifesto.astro';
-import ExperienceList from '../components/ExperienceList.astro';
-import ContactCTA from '../components/ContactCTA.astro';
-import Portrait from '../components/Portrait.astro';
-
-const work = [
-  {
-    index: '01',
-    title: 'Investi',
-    tagline: 'An autonomous trading desk built from three agents that disagree productively. Researcher, Analyst, Trader—each with veto power.',
-    href: 'https://tryinvesti.co',
-    external: true,
-    year: '2025',
-    role: 'Founder & PM',
-    tags: ['Multi-Agent', 'OpenAI Agents SDK', 'PostgreSQL · RAG', 'LangSmith', 'Alpaca'],
-    visualLabel: 'Investi',
-    visualAccent: 'accent' as const,
-    size: 'lg' as const,
-    image: '/work/investi.png',
-  },
-  {
-    index: '02',
-    title: 'OpenModel',
-    tagline: '100,000 simulated consumers, run before a single dollar of marketing spend. A market simulation framework for testing policy, pricing, and messaging.',
-    href: '/work/openmodel/',
-    external: false,
-    year: '2024',
-    role: 'Author',
-    tags: ['LangChain', 'LLMs', 'Statistical Eval', 'Python'],
-    visualLabel: 'OpenModel',
-    visualAccent: 'ink' as const,
-    image: '/work/openmodel.png',
-  },
-  {
-    index: '03',
-    title: 'Motorola · Edge AI Voice Tagging',
-    tagline: 'Shipped voice tagging on body-worn cameras to 20+ enterprise police departments. 75% less data entry, even when the radio drops.',
-    href: '/work/motorola-edge-ai/',
-    external: false,
-    year: '2024 — 2026',
-    role: 'Product Manager',
-    tags: ['Edge AI', 'Voice UX', 'Enterprise', 'C2PA'],
-    visualLabel: 'Edge AI',
-    visualAccent: 'canvas' as const,
-    image: '/work/motorola-edge-ai.png',
-  },
-  {
-    index: '04',
-    title: 'Explicit Agent',
-    tagline: 'Every tool call. Every state change. Visible. A minimal agent framework that refuses to hide what it is doing.',
-    href: '/work/explicit-agent/',
-    external: false,
-    year: '2024',
-    role: 'Author',
-    tags: ['Open Source', 'LiteLLM', 'OpenRouter', 'Transparency'],
-    visualLabel: 'Explicit',
-    visualAccent: 'ink' as const,
-    image: '/work/explicit-agent.png',
-  },
-];
-
-const stats = [
-  { value: '$50M', label: 'ARR retained at Motorola through a 100+ customer migration', context: 'Enterprise · 90% retention' },
-  { value: '75%', label: 'Reduction in officer data-entry time with Edge AI voice tagging', context: 'Voice UX · Offline-first' },
-  { value: '100K', label: 'Synthetic consumers simulated before a marketing dollar moved', context: 'OpenModel · LLM personas' },
-  { value: '95%', label: 'Accuracy on a human–robot collaboration task with multi-agent RL', context: 'Research · MAGICS Lab' },
-];
+import '../styles/global.css';
 ---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gabri Ansaldo</title>
+    <meta name="description" content="I'm Gabri, an Italian engineer and product manager building Investi. Flip the coin for the personal side." />
+    <link rel="icon" href="/aureus-0.webp" />
+    <link rel="canonical" href="https://gabriansaldo.com/" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <button type="button" aria-controls="sides" aria-label="Flip coin to the personal side">
+          <span class="coin" aria-hidden="true">
+            <img src="/aureus-0.webp" width="116" height="116" alt="" />
+            <img src="/aureus-1.webp" width="116" height="116" alt="" />
+          </span>
+          <span class="hint">Flip for <span id="destination">the personal side</span></span>
+        </button>
+        <h1>Gabri <span aria-hidden="true">·</span> Ansaldo</h1>
+      </header>
 
-<Layout
-  title="Gabri Ansaldo — Product Manager working on AI"
-  description="Product Manager working on generative AI. Most recently at Motorola Solutions on a body-worn camera portfolio. Building multi-agent systems on the side. Based between San Francisco and Amsterdam."
->
-  <Hero />
+      <div id="sides" aria-live="polite" aria-atomic="true">
+        <section id="work" aria-label="Work">
+          <h2>A.C. <i>After ChatGPT</i></h2>
+          <ol type="I">
+            <li>I’m building <a href="https://tryinvesti.com/">Investi</a>, an AI tool for investment research.</li>
+            <li>At Motorola Solutions I was a product manager for body cameras. I worked with everyone from local police departments to the FBI.
+              <p>Police officers are pretty much my ideal customers. I’d go on a ride-along hoping to find out what annoyed them about the camera. I rarely had to ask.</p>
+            </li>
+            <li>In Boston I tried my hand at playing God. I used language models to populate little simulated worlds, changed a policy and watched how many people bought electric cars. That grew into <a href="https://www.openmodel.co/">OpenModel</a>.</li>
+          </ol>
 
-  <Marquee
-    items={[
-      'AI Agents',
-      'Multi-Agent Systems',
-      'Generative AI',
-      'Enterprise Product',
-      'Evals & Trust',
-      'Voice UX',
-      'Autonomous Systems',
-    ]}
-  />
+          <h2>B.C. <i>Before ChatGPT</i></h2>
+          <ol type="I" start="4">
+            <li>I spent a lot of time in a Boston robotics lab teaching <a href="https://github.com/gabriansa/collaborative-gym">simulated robots</a> to move things around and balance balls. The technical term for what I put them through is reinforcement learning.</li>
+            <li>I started with a bachelor’s in industrial engineering at the University of Groningen. I was still working on two master’s degrees when ChatGPT showed up: mechanical engineering at TU Delft and engineering management at Northeastern University. I finished both in 2023.</li>
+          </ol>
+        </section>
+        <section id="personal" aria-label="Personal" hidden>
+          <h2>A.C. <i>After ChatGPT</i></h2>
+          <ol type="I">
+            <li><i lang="it">Ciao,</i> I’m Gabri. I’m Italian. I was going to put a little flag next to my name, but then I remembered we had an empire.</li>
+            <li>These days I get my fix of voluntary suffering from running and triathlons. I love the ocean, especially when I can get out for a surf.</li>
+          </ol>
 
-  <section class="work" id="work">
-    <div class="wrap">
-      <div class="work__head reveal">
-        <span class="eyebrow">Selected work — 2023 to today</span>
-        <h2 class="work__title">
-          A handful of projects<br />
-          <span class="serif-italic">I'm proud of.</span>
-        </h2>
-        <p class="work__sub">
-          Across enterprise software, autonomous agents, and open-source tools.
-          Some shipped to thousands of users, some are still rough drafts.
-        </p>
+          <h2>B.C. <i>Before ChatGPT</i></h2>
+          <ol type="I" start="3">
+            <li>In college I made money taking photos. I also ran a tiny Instagram bot farm. The entire farm was an Android phone.
+              <p>I wrote a script that used Instagram on the phone the way a person would. It worked. My photography account grew to over 10,000 followers.</p>
+            </li>
+            <li>I spent years competing as a fencer and was one of the top fencers in Italy. This is where I’m supposed to tell you what fencing taught me about discipline. Honestly, it was just really, really fun.</li>
+            <li>Further back, in 193 AD, the Romans minted <a href="https://commons.wikimedia.org/wiki/File:Aureus_of_Septimius_Severus,_AD_193.jpg">the coin you just flipped</a>. I had very little to do with that.</li>
+          </ol>
+        </section>
       </div>
 
-      <div class="work__grid">
-        {work.map((w) => <WorkTile {...w} />)}
-      </div>
-    </div>
-  </section>
+      <footer>
+        <a href="mailto:ansaldo.gabri@gmail.com">Email</a>
+        <a href="https://github.com/gabriansa">GitHub</a>
+        <a href="https://www.linkedin.com/in/gabriansaldo/">LinkedIn</a>
+      </footer>
+    </main>
+    <script>
+      const button = document.querySelector('button')!;
+      const destination = document.querySelector('#destination')!;
+      const work = document.querySelector<HTMLElement>('#work')!;
+      const personal = document.querySelector<HTMLElement>('#personal')!;
+      let flips = 0;
 
-  <Stats items={stats} />
-
-  <Portrait />
-
-  <Manifesto />
-
-  <ExperienceList />
-
-  <ContactCTA />
-</Layout>
-
-<style>
-  .work {
-    padding: clamp(5rem, 9vw, 9rem) 0 clamp(3rem, 5vw, 5rem);
-  }
-
-  .work__head {
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-    margin-bottom: clamp(3rem, 6vw, 4.5rem);
-    max-width: 38ch;
-  }
-
-  .work__title {
-    font-family: 'Inter Tight', sans-serif;
-    font-weight: 400;
-    font-size: clamp(2.25rem, 5.5vw, 4.5rem);
-    line-height: 1;
-    letter-spacing: -0.035em;
-    margin: 0;
-  }
-
-  .work__sub {
-    color: var(--mute);
-    font-size: clamp(1rem, 1.3vw, 1.15rem);
-    line-height: 1.55;
-    max-width: 52ch;
-    margin: 0;
-  }
-
-  .work__grid {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .work__grid :global(.work-tile:last-child) {
-    border-bottom: 1px solid var(--hairline);
-  }
-</style>
+      button.addEventListener('click', () => {
+        flips++;
+        button.style.setProperty('--turn', `${flips * 540}deg`);
+        work.hidden = !work.hidden;
+        personal.hidden = !work.hidden;
+        const next = work.hidden ? 'work' : 'the personal side';
+        destination.textContent = next;
+        button.setAttribute('aria-label', `Flip coin to ${next}`);
+      });
+    </script>
+  </body>
+</html>
